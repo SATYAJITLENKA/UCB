@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>United Colors of Benetton | P365 Polo Campaign</title>
+  <meta name="description" content="Experience the ultimate versatile wardrobe essential, represented by nature's master of adaptability—the Chameleon.">
+  
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=2.1">
+</head>
+<body class="shade-green">
+
+  <!-- Background Noise & Glowing Cursor Effects -->
+  <div id="noise-overlay"></div>
+  <div id="cursor-glow"></div>
+  
+  <!-- Particle Background Layer -->
+  <canvas id="bg-particle-canvas"></canvas>
+
+  <!-- Navigation Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <div class="benetton-box-logo">
+          UNITED COLORS<br>OF BENETTON.
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#hero" class="active">COLLECTION</a>
+        <a href="#fabric">FABRIC</a>
+        <a href="#environments">COLORS</a>
+        <a href="#environments">LOOKS</a>
+        <a href="#footer">ABOUT</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#environments" class="btn-shop-now">
+          <span>SHOP NOW</span>
+          <span class="dot-indicator"></span>
+        </a>
+        <button class="hamburger-menu">
+          <span class="line"></span>
+          <span class="line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-grid">
+      
+      <!-- Left Column: Branding and Headings -->
+      <div class="hero-left">
+        <!-- Vertical Slide Indicators -->
+        <div class="vertical-indicators">
+          <span class="indicator active" data-index="1">01</span>
+          <span class="indicator" data-index="2">02</span>
+          <span class="indicator" data-index="3">03</span>
+          <span class="indicator" data-index="4">04</span>
+          <span class="indicator" data-index="5">05</span>
+          <span class="indicator" data-index="6">06</span>
+        </div>
+        
+        <div class="hero-text-content">
+          <div class="tag-line">THE CHAMELEON POLO</div>
+          <h1 class="hero-title">
+            P365<br>
+            <span class="title-sub">One Polo.</span><br>
+            <span class="highlight-italic font-outfit">Every Shade of You.</span>
+          </h1>
+          <p class="hero-description">
+            Like the chameleon, the P365 adapts to every moment, every mood, every you. Crafted to belong, designed to stand apart.
+          </p>
+          <div class="hero-cta-buttons">
+            <a href="#environments" class="btn btn-primary-outline">
+              <span>EXPLORE COLLECTION</span>
+              <span class="arrow">&rarr;</span>
+            </a>
+            <a href="#" class="btn-watch-film">
+              <span class="play-icon">&#9658;</span>
+              <span>WATCH FILM</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Center Column: Large Interactive Chameleon Comparison Slider -->
+      <div class="hero-center">
+        <!-- Orbiting Dotted Circles -->
+        <div class="orbit-circle outer-orbit"></div>
+        <div class="orbit-circle inner-orbit"></div>
+        
+        <div class="chameleon-visual-viewport" id="chameleon-visual-viewport">
+          <div class="chameleon-glow-base"></div>
+          
+          <!-- Split Image Comparison Slider Container -->
+          <div class="comparison-slider-container" id="comparison-slider-container">
+            <!-- Background Image: Represents the ADAPTED colorway (visible on right side) -->
+            <img src="assets/chameleon-golf.png" alt="Adapted Chameleon" class="slider-bg-img" id="slider-bg-img">
+            
+            <!-- Foreground Wrapper: Clips the ORIGINAL Forest Green (visible on left side) -->
+            <div class="slider-fg-wrapper" id="slider-fg-wrapper">
+              <!-- Inside image must have a fixed absolute width matching the container to prevent stretching -->
+              <img src="assets/chameleon-golf.png" alt="Original Chameleon" class="slider-fg-img" id="slider-fg-img">
+            </div>
+            
+            <!-- Draggable Divider line and arrows -->
+            <div class="slider-handle" id="slider-handle">
+              <div class="slider-handle-line"></div>
+              <div class="slider-handle-circle">
+                <span class="handle-arrow-left">&#9664;</span>
+                <span class="handle-arrow-right">&#9654;</span>
+              </div>
+            </div>
+            
+            <!-- Invisible range overlay to capture dragging natively -->
+            <input type="range" min="0" max="100" value="50" class="slider-range-input" id="slider-range-input">
+          </div>
+          
+          <!-- Context Message Overlay -->
+          <div class="visual-context-tag">
+            <span>ADAPTS TO YOU.</span><br>
+            <span class="dim">DESIGNED TO STAND OUT.</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column: Vertical Colorway Cards with Polo Product Previews -->
+      <div class="hero-right">
+        <div class="shade-selector-header">CHOOSE YOUR SHADE</div>
+        <div class="shade-cards-stack">
+          <!-- Shade 1: Forest Green -->
+          <div class="shade-card active" data-shade="green" data-color="#008F4C" data-index="1">
+            <div class="card-bg-gradient"></div>
+            <div class="card-left-info">
+              <div class="card-num">01</div>
+              <div class="card-name">FOREST GREEN</div>
+            </div>
+            <div class="card-right-preview">
+              <img src="assets/extracted_img_p14_1.jpeg" alt="Forest Green Polo" class="card-thumbnail">
+              <span class="select-indicator"></span>
+            </div>
+          </div>
+          <!-- Shade 2: Navy Blue -->
+          <div class="shade-card" data-shade="navy" data-color="#004e89" data-index="2">
+            <div class="card-bg-gradient"></div>
+            <div class="card-left-info">
+              <div class="card-num">02</div>
+              <div class="card-name">NAVY BLUE</div>
+            </div>
+            <div class="card-right-preview">
+              <img src="assets/extracted_img_p28_1.jpeg" alt="Navy Blue Polo" class="card-thumbnail">
+              <span class="select-indicator"></span>
+            </div>
+          </div>
+          <!-- Shade 3: Charcoal Grey -->
+          <div class="shade-card" data-shade="grey" data-color="#4a4e69" data-index="3">
+            <div class="card-bg-gradient"></div>
+            <div class="card-left-info">
+              <div class="card-num">03</div>
+              <div class="card-name">CHARCOAL GREY</div>
+            </div>
+            <div class="card-right-preview">
+              <img src="assets/extracted_img_p26_1.jpeg" alt="Charcoal Grey Polo" class="card-thumbnail">
+              <span class="select-indicator"></span>
+            </div>
+          </div>
+          <!-- Shade 4: Sand Beige -->
+          <div class="shade-card" data-shade="beige" data-color="#c5a880" data-index="4">
+            <div class="card-bg-gradient"></div>
+            <div class="card-left-info">
+              <div class="card-num">04</div>
+              <div class="card-name">SAND BEIGE</div>
+            </div>
+            <div class="card-right-preview">
+              <img src="assets/extracted_img_p22_1.jpeg" alt="Sand Beige Polo" class="card-thumbnail">
+              <span class="select-indicator"></span>
+            </div>
+          </div>
+          <!-- Shade 5: Off White -->
+          <div class="shade-card" data-shade="white" data-color="#f8f9fa" data-index="5">
+            <div class="card-bg-gradient"></div>
+            <div class="card-left-info">
+              <div class="card-num">05</div>
+              <div class="card-name">OFF WHITE</div>
+            </div>
+            <div class="card-right-preview">
+              <img src="assets/extracted_img_p13_1.jpeg" alt="Off White Polo" class="card-thumbnail">
+              <span class="select-indicator"></span>
+            </div>
+          </div>
+          <!-- Shade 6: Wine Red -->
+          <div class="shade-card" data-shade="wine" data-color="#800020" data-index="6">
+            <div class="card-bg-gradient"></div>
+            <div class="card-left-info">
+              <div class="card-num">06</div>
+              <div class="card-name">WINE RED</div>
+            </div>
+            <div class="card-right-preview">
+              <img src="assets/extracted_img_p43_1.jpeg" alt="Wine Red Polo" class="card-thumbnail">
+              <span class="select-indicator"></span>
+            </div>
+          </div>
+        </div>
+        <div class="view-all-wrapper">
+          <a href="#" class="view-all-link">
+            <span>VIEW ALL COLORS</span>
+            <span class="grid-icon">&#9638;</span>
+          </a>
+        </div>
+      </div>
+      
+    </div>
+    
+    <div class="scroll-explore-footer">
+      <span>SCROLL TO EXPLORE</span>
+      <div class="mouse-icon">
+        <span class="mouse-wheel"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fabric Section -->
+  <section id="fabric" class="fabric-section">
+    <canvas id="fabric-canvas"></canvas>
+    <div class="fabric-title-overlay">
+      <span class="section-tag">FABRIC INNOVATION</span>
+      <h2>CRAFTED TO BELONG.<br>DESIGNED TO STAND APART.</h2>
+    </div>
+    <div class="fabric-features-container">
+      <div class="fabric-feature-card" id="feat-soft">
+        <div class="feat-icon">✨</div>
+        <h3>Soft Stretch</h3>
+        <p>Premium cotton-elastane triblend offers maximum flexibility and a soft touch.</p>
+      </div>
+      <div class="fabric-feature-card" id="feat-breathable">
+        <div class="feat-icon">💨</div>
+        <h3>Breathable</h3>
+        <p>Engineered micro-knit allows optimal airflow keeping your body fresh.</p>
+      </div>
+      <div class="fabric-feature-card" id="feat-fresh">
+        <div class="feat-icon">🛡️</div>
+        <h3>All Day Fresh</h3>
+        <p>Anti-odour treatment eliminates odor-causing bacteria all 365 days.</p>
+      </div>
+      <div class="fabric-feature-card" id="feat-durable">
+        <div class="feat-icon">🛡️</div>
+        <h3>Durable</h3>
+        <p>Strong long-staple fibers prevent pilling and hold shape wash after wash.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Environment Scroller Section -->
+  <section id="environments" class="env-section">
+    <div class="env-panels-wrapper">
+      <div class="env-fixed-chameleon-container">
+        <div class="env-chameleon-platform"></div>
+        <img src="assets/chameleon-golf.png" alt="Walking Chameleon" class="env-chameleon-img" id="env-chameleon-img">
+      </div>
+      
+      <!-- Panel 1: Office (Blue) -->
+      <div class="env-panel bg-panel-blue" data-env="office" data-color="#004e89">
+        <div class="env-content">
+          <span class="env-label">01 / WORK MODE</span>
+          <h2>THE OFFICE</h2>
+          <p>Adapts to corporate environments. Sophisticated navy profiles fit blazers and boardrooms alike, offering supreme dry stretch.</p>
+          <span class="env-tag-color" style="color: #004e89;">Active Hue: Navy Blue</span>
+        </div>
+      </div>
+      
+      <!-- Panel 2: Golf (Green) -->
+      <div class="env-panel bg-panel-green" data-env="golf" data-color="#008F4C">
+        <div class="env-content">
+          <span class="env-label">02 / CASUAL ACTIVE</span>
+          <h2>THE GOLF COURSE</h2>
+          <p>Adapts to outdoor greens. Pure natural breathability and anti-odor tech ensure comfort from the active driving range to the social clubhouse.</p>
+          <span class="env-tag-color" style="color: #008F4C;">Active Hue: Forest Green</span>
+        </div>
+      </div>
+      
+      <!-- Panel 3: Night (Black) -->
+      <div class="env-panel bg-panel-black" data-env="night" data-color="#111111">
+        <div class="env-content">
+          <span class="env-label">03 / TRANSITION HOUR</span>
+          <h2>THE CITY NIGHTS</h2>
+          <p>Adapts to darkness. Charcoal and dark yellow details shine in city streetlights, bringing high-contrast fashion profiles.</p>
+          <span class="env-tag-color" style="color: #666666;">Active Hue: Charcoal Grey</span>
+        </div>
+      </div>
+      
+      <!-- Panel 4: Dinner (Wine) -->
+      <div class="env-panel bg-panel-wine" data-env="dinner" data-color="#800020">
+        <div class="env-content">
+          <span class="env-label">04 / SOCIAL ELEGANCE</span>
+          <h2>THE DINNER</h2>
+          <p>Adapts to romantic, dim-lit environments. Rich Wine Red tones glow softly, providing an premium evening aesthetic that belongs.</p>
+          <span class="env-tag-color" style="color: #800020;">Active Hue: Wine Red</span>
+        </div>
+      </div>
+      
+      <!-- Panel 5: Beach (Beige) -->
+      <div class="env-panel bg-panel-beige" data-env="beach" data-color="#c5a880">
+        <div class="env-content">
+          <span class="env-label">05 / WEEKEND ESCAPE</span>
+          <h2>THE VACATION BEACH</h2>
+          <p>Adapts to warm sea breezes. Lightweight Sand Beige fibers keep you cool under direct sunlight, flowing perfectly with linen.</p>
+          <span class="env-tag-color" style="color: #c5a880;">Active Hue: Sand Beige</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer id="footer" class="main-footer">
+    <div class="footer-grid-container">
+      <div class="footer-brand-column">
+        <div class="footer-logo">UNITED COLORS OF BENETTON.</div>
+        <p>Celebrating color, design, and effortless self-expression since 1965.</p>
+      </div>
+      <div class="footer-links-column">
+        <h4>CAMPAIGN</h4>
+        <a href="#hero">Overview</a>
+        <a href="#fabric">Fabric Tech</a>
+        <a href="#environments">Colorways</a>
+      </div>
+      <div class="footer-links-column">
+        <h4>SUPPORT</h4>
+        <a href="#">Store Locator</a>
+        <a href="#">Size Guides</a>
+        <a href="#">Care Guides</a>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <p>&copy; 2026 United Colors of Benetton. Developed with premium interactive GSAP animations.</p>
+    </div>
+  </footer>
+
+  <!-- CDNs for animations and smooth scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+  <!-- Core App Logic script -->
+  <script src="app.js?v=2.1"></script>
+</body>
+</html>
